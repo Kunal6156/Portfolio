@@ -1,713 +1,132 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kunal</title>
-  <link rel="stylesheet" href="Libraries/swiper-bundle.min.css" />
-  <link rel="stylesheet" href="Css/style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kunal, AI/ML engineer</title>
+<meta name="claude:search" content="Kunal’s personal portfolio as an AI and machine learning engineer. Visitors can browse projects, filter skills, read about internships and publications, and copy an email address. It has an animated network backdrop and a detection-box headline, with light and dark themes.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f6;--card:#fff;--ink:#121a33;--mute:#566080;--line:#cfd6e6;--hi:#2f45e0;--box:#e8590c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1430;--card:#172044;--ink:#eef1ff;--mute:#a5aed0;--line:#2d386a;--hi:#8c9bff;--box:#ff8a3d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1430;--card:#172044;--ink:#eef1ff;--mute:#a5aed0;--line:#2d386a;--hi:#8c9bff;--box:#ff8a3d;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Bricolage Grotesque',system-ui,sans-serif}
+a{color:var(--hi)}:focus-visible{outline:3px solid var(--box);outline-offset:2px}
+#bar{position:fixed;top:0;left:0;height:3px;background:var(--box);z-index:20;width:0}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);display:flex;gap:16px;padding:12px 5%;overflow-x:auto;border-bottom:1px solid var(--line);white-space:nowrap;align-items:center}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:11}
+nav a{color:var(--ink);text-decoration:none}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:6px}
+#theme{margin-left:auto}
+header{position:relative;min-height:80vh;display:grid;align-content:center;padding:40px 5%;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+header>div{position:relative;pointer-events:none}header a,header button{pointer-events:auto}
+.det{display:inline-block;position:relative;border:3px solid var(--box);padding:0 .15em;margin-top:28px;animation:lock 1s cubic-bezier(.2,.8,.2,1) both}
+.det span{position:absolute;left:-3px;bottom:100%;background:var(--box);color:#fff;font-size:14px;padding:2px 8px;white-space:nowrap}
+@keyframes lock{from{transform:scale(1.5);opacity:0}}
+h1{font-size:clamp(4rem,19vw,11rem);line-height:1;margin:0;font-weight:800;letter-spacing:-.03em}
+#role{font-size:clamp(1.3rem,5vw,2rem);min-height:1.7em;margin:16px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;padding:9px 16px;border-radius:6px;background:var(--hi);color:var(--bg);text-decoration:none}
+section{padding:56px 5%;max-width:1000px;margin:auto}
+h2{font-size:2rem;margin:0 0 20px}h3{margin:0 0 4px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.stats div{border-top:3px solid var(--ink);padding-top:8px}.stats b{display:block;font-size:2.6rem;line-height:1.1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+details[open]{border-color:var(--hi)}summary{cursor:pointer;font-weight:800;font-size:1.2rem}
+details[open] p,details[open] ul{animation:in .4s}@keyframes in{from{opacity:0;transform:translateY(-8px)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips i{font-style:normal;border:1px solid var(--line);background:var(--card);padding:6px 12px;border-radius:20px;transition:opacity .3s,transform .3s}
+.chips i.off{opacity:.2;transform:scale(.9)}
+[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.tl{border-left:2px solid var(--line);padding-left:20px}
+.tl article{position:relative;margin-bottom:28px}.tl article::before{content:"";position:absolute;left:-27px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--box)}
+small{color:var(--mute);font-size:.9rem}
+.tags em{font-style:normal;font-size:.8rem;border:1px solid var(--line);border-radius:4px;padding:1px 6px;margin:0 4px 4px 0;display:inline-block}
+.bar{display:block;width:100%;text-align:left;border:0;background:none;padding:6px 0}.bar u{display:block;text-decoration:none;height:10px;background:var(--line);border-radius:5px;overflow:hidden}.bar u i{display:block;height:100%;width:0;background:var(--hi);transition:width 1s}
+.cert{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}.row{margin-bottom:14px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
-
 <body>
-  <!-- header  -->
-  <header class="header" id="header">
-    <nav class="nav container">
-      <a href="#" class="nav-logo">Kunal</a>
+<div id="bar"></div>
+<nav aria-label="Sections"><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#papers">Research</a><a href="#certs">Certificates</a><a href="#contact">Contact</a><button id="theme">Theme</button></nav>
+<header>
+<canvas id="net" aria-hidden="true"></canvas>
+<div>
+<h1 class="det"><span>AI/ML engineer <em id="conf">0.00</em></span>Kunal</h1>
+<p id="role">I build multimodal AI systems</p>
+<p>B.Tech CSE (Data Science) graduate from Bharati Vidyapeeth’s College of Engineering, New Delhi.</p>
+<div class="row"><a class="btn" href="#projects">See my projects</a><a class="btn" href="https://github.com/kunal6156" target="_blank" rel="noopener">Open GitHub</a><a class="btn" href="resume.pdf" download="Kunal-Resume.pdf">Download resume</a></div>
+</div>
+</header>
 
-      <div class="nav-menu" id="nav-menu">
-        <ul class="nav-list grid">
-          <li class="nav-item">
-            <a href="#home" class="nav-link"><i class="fa-solid fa-house nav-icon"></i> Home</a>
-          </li>
-          <li class="nav-item">
-            <a href="#about" class="nav-link"><i class="fa-solid fa-user nav-icon"></i> About</a>
-          </li>
-          <li class="nav-item">
-            <a href="#skills" class="nav-link"><i class="fa-solid fa-file nav-icon"></i> Skills</a>
-          </li>
-          <li class="nav-item">
-            <a href="#services" class="nav-link"><i class="fa-solid fa-briefcase nav-icon"></i> Projects</a>
-          </li>
-          <li class="nav-item">
-            <a href="#portfolio" class="nav-link"><i class="fa-solid fa-image nav-icon"></i> Experience</a>
-          </li>
-          <li class="nav-item">
-            <a href="#contact" class="nav-link"><i class="fa-solid fa-message nav-icon"></i> Contact</a>
-          </li>
-        </ul>
-        <i class="fa-solid fa-xmark nav-close" id="nav-close"></i>
-      </div>
+<section aria-label="Highlights"><div class="stats">
+<div><b data-n="9.13">9.13</b>CGPA</div><div><b data-n="5">5</b>internships</div><div><b data-n="2">2</b>publications</div><div><b data-n="11">11</b>certifications</div>
+</div></section>
 
-      <div class="nav-btns">
-        <!-- theme btn  -->
-        <i class="fa-regular fa-moon change-theme" id="theme-button"></i>
+<section id="about"><h2>About me</h2><p>I’m a B.Tech CSE (Data Science) graduate who builds AI that works inside real applications: multimodal detection, voice assistants and full-stack products. I’ve completed research and software internships at places including DRDO SSPL, Intel Unnati and Cement Corporation of India, and co-authored two papers.</p></section>
+<section id="projects"><h2>Projects</h2><div class="row" id="pf"></div><p><small id="pc" aria-live="polite"></small></p><div class="grid" id="pg"><details data-t="Deep learning|Flask|NLP and LLMs|Python" data-f="1"><summary>Multimodal crime detection</summary><p>Analyzes images, audio and video for suspicious activity using LLMs, with caching, async processing and optional local verification.</p><p class="tags"><em>Deep learning</em><em>Flask</em><em>NLP and LLMs</em><em>Python</em></p><a href="https://github.com/Kunal6156/Crime-Detection" target="_blank" rel="noopener">Code on GitHub</a></details><details data-t="Deep learning|Docker|FastAPI|NLP and LLMs|Python|React" data-f="1"><summary>Classroom Spark</summary><p>Multimodal classroom assistant for text, voice and visuals, with webcam-based attentiveness feedback for instructors.</p><p class="tags"><em>Deep learning</em><em>Docker</em><em>FastAPI</em><em>NLP and LLMs</em><em>Python</em><em>React</em></p><a href="https://github.com/Kunal6156/Intel-Unnati-Prog-2025" target="_blank" rel="noopener">Code on GitHub</a> <a href="https://ai-frontend-b4ro.onrender.com/" target="_blank" rel="noopener">Live demo</a></details><details data-t="NLP and LLMs|Python" data-f="1"><summary>Jarvis voice assistant</summary><p>Local voice control for a PC: Whisper listens, Claude or Ollama thinks, and risky actions need spoken approval.</p><p class="tags"><em>NLP and LLMs</em><em>Python</em></p><a href="https://github.com/Kunal6156/JARVIS" target="_blank" rel="noopener">Code on GitHub</a></details><details data-t="FastAPI|Python|React|SQL" data-f="1"><summary>StrangerConnect</summary><p>Privacy-first random chat for adults with text, voice and video, plus reporting, blocking and moderation tools.</p><p class="tags"><em>FastAPI</em><em>Python</em><em>React</em><em>SQL</em></p><a href="https://github.com/Kunal6156/StrangerConnect-" target="_blank" rel="noopener">Code on GitHub</a></details><details data-t="Docker|Flask|Python|SQL" data-f="1"><summary>Billing and backup system</summary><p>Roles and audit log, GST invoices with PDF export, stock tracking and demand forecasting.</p><p class="tags"><em>Docker</em><em>Flask</em><em>Python</em><em>SQL</em></p><a href="https://github.com/Kunal6156/Database-Backup-and-Billing-system" target="_blank" rel="noopener">Code on GitHub</a></details><details data-t="Django|Docker|Python|React|SQL" data-f="1"><summary>Real-time auction system</summary><p>Live bidding platform for sellers and buyers, built with Django and React.</p><p class="tags"><em>Django</em><em>Docker</em><em>Python</em><em>React</em><em>SQL</em></p><a href="https://github.com/Kunal6156/Auctin_project" target="_blank" rel="noopener">Code on GitHub</a> <a href="https://auction-system-38ua.onrender.com" target="_blank" rel="noopener">Live demo</a></details><details data-t="Deep learning|Flask|NLP and LLMs|Python|scikit-learn" data-f="1"><summary>GreenGuard</summary><p>Crop recommendation with Random Forest, leaf disease prediction and a built-in chatbot.</p><p class="tags"><em>Deep learning</em><em>Flask</em><em>NLP and LLMs</em><em>Python</em><em>scikit-learn</em></p><a href="https://github.com/Kunal6156/GreenGuard" target="_blank" rel="noopener">Code on GitHub</a> <a href="https://greenguard-2.onrender.com" target="_blank" rel="noopener">Live demo</a></details><details data-t="Flask|NLP and LLMs|Python" data-f="1"><summary>AI vehicle diagnostic system</summary><p>Gemini-powered image, video and text help for Alto cars, with repair tutorial videos.</p><p class="tags"><em>Flask</em><em>NLP and LLMs</em><em>Python</em></p><a href="https://github.com/Kunal6156/AI-vehicle-diagnostic-system" target="_blank" rel="noopener">Code on GitHub</a> <a href="https://ai-vehicle-diagnostic-system.onrender.com" target="_blank" rel="noopener">Live demo</a></details><details data-t="Django|Python|React|SQL" data-f="0"><summary>CCI litigation management</summary><p>Litigation management system built with Django and React.</p><p class="tags"><em>Django</em><em>Python</em><em>React</em><em>SQL</em></p><a href="https://github.com/Kunal6156/CCI_Litigation" target="_blank" rel="noopener">Code on GitHub</a></details><details data-t="Flask|NLP and LLMs|Python|SQL" data-f="0"><summary>Cement Corporation of India website</summary><p>Flask website with news, tenders, plant details, contact form and role dashboards.</p><p class="tags"><em>Flask</em><em>NLP and LLMs</em><em>Python</em><em>SQL</em></p><a href="https://github.com/Kunal6156/CCI_website" target="_blank" rel="noopener">Code on GitHub</a></details><details data-t="Deep learning|Flask|NLP and LLMs|Python" data-f="0"><summary>College info chatbot</summary><p>NLTK and TensorFlow chatbot that answers college questions.</p><p class="tags"><em>Deep learning</em><em>Flask</em><em>NLP and LLMs</em><em>Python</em></p><a href="https://github.com/Kunal6156/NLP-Chatbot" target="_blank" rel="noopener">Code on GitHub</a></details><details data-t="Python|scikit-learn" data-f="0"><summary>Titanic survival prediction</summary><p>Leakage-free scikit-learn workflow comparing two models with cross-validation.</p><p class="tags"><em>Python</em><em>scikit-learn</em></p><a href="https://github.com/Kunal6156/Titanic-Survival-" target="_blank" rel="noopener">Code on GitHub</a></details><details data-t="" data-f="0"><summary>Bite &amp; Bloom</summary><p>Recipe search with vegetarian and non-vegetarian browsing.</p><p class="tags"></p><a href="https://github.com/Kunal6156/Recipe-recomender" target="_blank" rel="noopener">Code on GitHub</a></details><details data-t="Python" data-f="0"><summary>Mario game</summary><p>Pygame dodger with rising difficulty and high scores.</p><p class="tags"><em>Python</em></p><a href="https://github.com/Kunal6156/Mario-Game" target="_blank" rel="noopener">Code on GitHub</a></details><details data-t="Deep learning|NLP and LLMs|Python|SQL|scikit-learn" data-f="0"><summary>Data science coursework</summary><p>Coursework repository.</p><p class="tags"><em>Deep learning</em><em>NLP and LLMs</em><em>Python</em><em>SQL</em><em>scikit-learn</em></p><a href="https://github.com/Kunal6156/Coursera_Data_Science" target="_blank" rel="noopener">Code on GitHub</a></details></div></section>
 
-        <div class="nav-toggle" id="nav-toggle">
-          <i class="fa-solid fa-bars"></i>
-        </div>
-      </div>
-    </nav>
-  </header>
+<section id="skills"><h2>Skills</h2><p><small id="note"></small></p><div id="bars"></div><p>Also: Power BI, Excel, Seaborn, Matplotlib, HTML, CSS, JavaScript.</p></section>
 
-  <main class="main">
-    <section class="home section" id="home">
-      <div class="home-container container grid">
-        <div class="home-content grid">
-          <div class="home-social">
-            <a href="https://www.linkedin.com/in/kunal1625" target="_blank" class="home-social-icon">
-              <i class="fa-brands fa-linkedin-in"></i>
-            </a>
-            <a href="https://github.com/kunal6156" target="_blank" class="home-social-icon">
-              <i class="fa-brands fa-github"></i>
-            </a>
-            <a href="mailto:kunalmr2003@gmail.com" target="_blank" class="home-social-icon">
-              <i class="fa-regular fa-envelope"></i>
-            </a>
-          </div>
+<section id="experience"><h2>Internships</h2><div class="tl">
+<article><h3>Software and IT systems intern, G.N. Enterprises</h3><small>Jul to Dec 2026</small><p>Automated daily database backups in Python, added verification and logging, wrote a restore guide and gave IT support.</p></article>
+<article><h3>AI research intern, DRDO SSPL</h3><small>Jan to Jun 2026</small><p>Built an AI vehicle diagnostic system: anomaly detection on telemetry, predictive maintenance and fault classification.</p></article>
+<article><h3>Full-stack web developer intern, Cement Corporation of India</h3><small>Jul to Aug 2025</small><p>Built an employee and asset management app with Flask, SQL and JavaScript.</p></article>
+<article><h3>AI research intern, Intel Unnati</h3><small>May to Jul 2025</small><p>Built and deployed Classroom Spark, an AI learning assistant for classrooms. <a href="https://drive.google.com/file/d/1OozgSz0kY5jRhbeeROFgBndh1ifejRMu/view" target="_blank" rel="noopener">View certificate</a></p></article>
+<article><h3>Artificial intelligence intern, Acmegrade</h3><small>Jan to Mar 2024</small><p>Built an NLP chatbot.</p></article>
+</div>
+<h3>Industrial and summer training</h3><div class="tl">
+<article><h3>Northern Railway Diesel Shed, Tughlakabad</h3><small>Jul to Aug 2024</small><p>Industrial training, with a project report on compressor overhauling practices.</p></article>
+<article><h3>Data science summer training, Veeyo Tech with BVCOE</h3><small>Jul to Aug 2024</small><p>Scored 92 out of 100.</p></article>
+</div>
+<h3>Award</h3><p>Research Excellence, Department of CSE, BVCOE (May 2025).</p>
+<p><strong>Volunteering:</strong> Microsoft Learn Student Ambassador, BVPINC PR Lead, CodeChef Tech Lead.</p></section>
 
-          <div class="home-img">
-            <svg class="home-blob" viewBox="0 0 200 187" xmlns="http://www.w3.org/2000/svg"
-              xmlns:xlink="http://www.w3.org/1999/xlink">
-              <mask id="mask0" mask-type="alpha">
-                <path d="M190.312 36.4879C206.582 62.1187 201.309 102.826 182.328 134.186C163.346 165.547 
-        130.807 187.559 100.226 186.353C69.6454 185.297 41.0228 161.023 21.7403 129.362C2.45775 
-        97.8511 -7.48481 59.1033 6.67581 34.5279C20.9871 10.1032 59.7028 -0.149132 97.9666 
-        0.00163737C136.23 0.303176 174.193 10.857 190.312 36.4879Z" />
-              </mask>
-              <g mask="url(#mask0)">
-                <path d="M190.312 36.4879C206.582 62.1187 201.309 102.826 182.328 134.186C163.346 
-        165.547 130.807 187.559 100.226 186.353C69.6454 185.297 41.0228 161.023 21.7403 
-        129.362C2.45775 97.8511 -7.48481 59.1033 6.67581 34.5279C20.9871 10.1032 59.7028 
-        -0.149132 97.9666 0.00163737C136.23 0.303176 174.193 10.857 190.312 36.4879Z" />
-                <image class="home-blob-img" x="-15" y="-5" href="Assets/Icons/logo1.png" />
-              </g>
-            </svg>
-          </div>
+<section id="papers"><h2>Research</h2><div class="grid">
+<details><summary>Vision-language models for surveillance</summary><p>Applying Vision-Language Models for Intelligent Multimodal Surveillance and Crime Detection. IEEE DELCON 2025.</p><a href="https://doi.org/10.1109/DELCON64284.2025.11400401" target="_blank" rel="noopener">Read the paper</a></details>
+<details><summary>Breast cancer detection</summary><p>Developments in Breast Cancer Detection: An Extensive Analysis of Deep Learning and Machine Learning Approaches. Springer LNNS, ICICC 2025.</p><a href="https://doi.org/10.1007/978-981-96-7137-3_24" target="_blank" rel="noopener">Read the paper</a></details>
+</div></section>
 
-          <div class="home-data">
-            <h1 class="home-title">Hi, I am Kunal</h1>
-            <h3 class="home-subtitle">Data Scientist & AI/ML Engineer</h3>
-            <p class="home-description">
-              Passionate Data Scientist specializing in Machine Learning, Deep Learning, and NLP. Published researcher
-              with expertise in building intelligent AI solutions using TensorFlow, PyTorch, and advanced analytics.
-              Transforming data into actionable insights.
-            </p>
-            <a href="#contact" class="button button-flex">
-              Contact Me <i class="fa-regular fa-envelope button-icon"></i>
-            </a>
-          </div>
-        </div>
-        <div class="home-scroll">
-          <a href="#about" class="home-scroll-button button-flex">
-            <img class="home-scroll-mouse" src="Assets/mouse.svg" alt="" />
-            <span class="home-scroll-name">Scroll down</span>
-            <i class="fa-solid fa-angles-down home-scroll-arrow"></i>
-          </a>
-        </div>
-      </div>
-    </section>
+<section id="certs"><h2>Certifications</h2><div class="row" id="cf"></div><div class="grid" id="cg"><div class="cert" data-o="Anthropic"><strong>AI Fluency: framework and foundations</strong><br><small>Anthropic, Dec 2026</small><br><a href="https://academy.claude.com/verify/596457ef943ee2d8eb943ab4a0c7bf0d" target="_blank" rel="noopener">Verify certificate</a></div><div class="cert" data-o="Anthropic"><strong>AI capabilities and limitations</strong><br><small>Anthropic, Dec 2026</small><br><a href="https://academy.claude.com/verify/2624cde9fb96d3927b76253625de4176" target="_blank" rel="noopener">Verify certificate</a></div><div class="cert" data-o="Anthropic"><strong>Build an MCP server</strong><br><small>Anthropic, Dec 2026</small><br><a href="https://academy.claude.com/verify/3acfe0b81f2276b42b667277122c1df9" target="_blank" rel="noopener">Verify certificate</a></div><div class="cert" data-o="Anthropic"><strong>Introduction to Model Context Protocol</strong><br><small>Anthropic, Dec 2026</small><br><a href="https://academy.claude.com/verify/0d0b6d8e3b515ce93797fc9367cc7a34" target="_blank" rel="noopener">Verify certificate</a></div><div class="cert" data-o="Anthropic"><strong>Model Context Protocol: advanced topics</strong><br><small>Anthropic, Dec 2026</small><br><a href="https://academy.claude.com/verify/b3f94b992befb2b0754282f980ad74c6" target="_blank" rel="noopener">Verify certificate</a></div><div class="cert" data-o="Anthropic"><strong>Claude with Amazon Bedrock</strong><br><small>Anthropic, Dec 2026</small><br><a href="https://academy.claude.com/verify/2b9a6d97fbc359428a36a2928104fbcd" target="_blank" rel="noopener">Verify certificate</a></div><div class="cert" data-o="Anthropic"><strong>Claude 101</strong><br><small>Anthropic, Dec 2026</small><br><a href="https://academy.claude.com/verify/16296bcd537b8378eb1c6aed73c1a7b0" target="_blank" rel="noopener">Verify certificate</a></div><div class="cert" data-o="OpenAI"><strong>Build with Retrieval-Augmented Generation</strong><br><small>OpenAI, Dec 2026, expires Jun 2027</small><br><a href="https://oaiacademy.credential.net/dbfb0075-2b2f-4f67-bfeb-45ae7cf38b57" target="_blank" rel="noopener">Verify certificate</a></div><div class="cert" data-o="NVIDIA"><strong>Agentic AI Explained</strong><br><small>NVIDIA, Dec 2026</small><br><a href="https://learn.nvidia.com/courses/course?course_id=course-v1:DLI+S-FX-39+V1&amp;unit=block-v1:DLI+S-FX-39+V1+type@vertical+block@d0648d8eb8fc4aac9be870c0436aef1c" target="_blank" rel="noopener">View course</a></div><div class="cert" data-o="IBM"><strong>IBM Data Science Professional Certificate (12 courses)</strong><br><small>IBM, Nov 2025</small><br><a href="https://coursera.org/verify/professional-cert/SMN9VY3IIFYZ" target="_blank" rel="noopener">Verify certificate</a></div><div class="cert" data-o="Intel"><strong>Intel Unnati Industrial Training 2025</strong><br><small>Intel, May to Jul 2025</small><br><a href="https://drive.google.com/file/d/1OozgSz0kY5jRhbeeROFgBndh1ifejRMu/view" target="_blank" rel="noopener">View certificate</a></div></div></section>
 
-    <section class="about section" id="about">
-      <h2 class="section-title">About Me</h2>
-      <span class="section-subtitle">My Introduction</span>
+<section id="hire"><h2>Work with me</h2><p><strong>Hiring?</strong> I’m interested in AI and ML engineering.</p><p><strong>Freelance project?</strong> I can build web apps, chatbots and ML features. <a href="mailto:kunalmr2003@gmail.com?subject=Project%20enquiry">Email me about it</a>.</p></section>
 
-      <div class="about-container container grid">
-        <img src="Assets/Icons/aboutimg.png" alt="" class="about-img" />
+<section id="contact"><h2>Get in touch</h2><p>kunalmr2003@gmail.com</p>
+<div class="row"><button id="copy">Copy email</button><a class="btn" href="resume.pdf" download="Kunal-Resume.pdf">Download resume</a><a class="btn" href="https://linkedin.com/in/kunal1625" target="_blank" rel="noopener">Open LinkedIn</a></div></section>
 
-        <div class="about-data">
-          <p class="about-description">
-            I'm a Data Science undergraduate at Bharati Vidyapeeth's College of Engineering (CGPA: 8.942) with a strong
-            focus on Artificial Intelligence and Machine Learning. As a published researcher with papers in Springer
-            LNNS (ICICC 2025) and IEEE ACIS 2025, I bring both academic rigor and practical expertise to data science.
-            <br><br>
-            <strong>Core Competencies:</strong>
-            <br>
-            • Machine Learning & Deep Learning model development
-            <br>
-            • Natural Language Processing (NLP) applications
-            <br>
-            • Computer Vision and Image Analysis
-            <br>
-            • Predictive Analytics and Data Visualization
-            <br>
-            • End-to-end ML pipeline implementation
-            <br><br>
-            I leverage frameworks like TensorFlow, PyTorch, and scikit-learn to build scalable AI solutions, combining
-            theoretical knowledge with practical implementation skills in Python, data analytics, and model deployment.
-          </p>
-
-          <div class="about-info">
-            <div>
-              <span class="about-info-title">02+</span>
-              <span class="about-info-name">Research <br />
-                Publications</span>
-            </div>
-            <div>
-              <span class="about-info-title">10+</span>
-              <span class="about-info-name">Completed <br />
-                Projects</span>
-            </div>
-            <div>
-              <span class="about-info-title">03+</span>
-              <span class="about-info-name">Leadership <br />
-                Roles</span>
-            </div>
-          </div>
-
-          <div class="about-buttons">
-            <a download="" href="Assets/RESUME.pdf" class="button button-flex">
-              Download Resume<i class="fa-solid fa-file-arrow-down button-icon"></i>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- skills and qualification  -->
-    <section class="skills section" id="skills">
-      <h2 class="section-title">Skills</h2>
-      <span class="section-subtitle">My Technical Skills</span>
-      <div class="skills-content container">
-        <div class="skills-name">Python</div>
-        <div class="skills-name">Machine Learning</div>
-        <div class="skills-name">TensorFlow</div>
-        <div class="skills-name">PyTorch</div>
-        <div class="skills-name">NLP</div>
-        <div class="skills-name">Data Science & Analytics</div>
-        <div class="skills-name">Deep Learning</div>
-        <div class="skills-name">Power BI</div>
-        <div class="skills-name">MS Excel</div>
-        <div class="skills-name">MySQL</div>
-        <div class="skills-name">MobileNet</div>
-        <div class="skills-name">Flask</div>
-        <div class="skills-name">C++</div>
-        <div class="skills-name">HTML/CSS/JS</div>
-        <div class="skills-name">REST APIs</div>
-      </div>
-    </section>
-    <section class="qualification section">
-      <h2 class="section-title">Qualification</h2>
-      <span class="section-subtitle">My journey</span>
-
-      <div class="qualification-container container">
-        <div class="qualification-tabs">
-          <div class="qualification-button button-flex qualification-active" data-target="#education">
-            <i class="fa-solid fa-graduation-cap qualification-icon"></i>
-            Education
-          </div>
-          <div class="qualification-button button-flex" data-target="#work">
-            <i class="fa-solid fa-briefcase qualification-icon"></i>
-            Work
-          </div>
-        </div>
-
-        <div class="qualification-section">
-          <div class="qualification-content qualification-active" data-content id="education">
-            <!-- qualifi 1 -->
-            <div class="qualification-data">
-              <div>
-                <h3 class="qualification-title">
-                  B.Tech CSE with Data Science
-                </h3>
-                <span class="qualification-subtitle">Bharati Vidyapeeth's College Of Engineering</span>
-                <div class="qualification-date">
-                  <i class="fa-solid fa-calendar-days"></i>
-                  Dec 2022 - Jul 2026
-                </div>
-              </div>
-              <div>
-                <span class="qualification-round"></span>
-                <span class="qualification-line"></span>
-              </div>
-            </div>
-
-            <!-- qualifi 2 -->
-
-            <div class="qualification-data">
-              <div></div>
-
-              <div>
-                <span class="qualification-round"></span>
-                <span class="qualification-line"></span>
-              </div>
-
-              <div>
-                <h3 class="qualification-title">
-                  12th Class (CBSE)
-                </h3>
-                <span class="qualification-subtitle">Kendriya Vidyalaya</span>
-                <div class="qualification-date">
-                  <i class="fa-solid fa-calendar-days"></i>
-                  Mar 2020 - Jul 2021
-                </div>
-              </div>
-            </div>
-
-            <!-- qualifi 3 -->
-
-            <div class="qualification-data">
-              <div>
-                <h3 class="qualification-title">10th Class (CBSE)</h3>
-                <span class="qualification-subtitle">Kendriya Vidyalaya</span>
-                <div class="qualification-date">
-                  <i class="fa-solid fa-calendar-days"></i>
-                  Mar 2018 - Jun 2019
-                </div>
-              </div>
-              <div>
-                <span class="qualification-round"></span>
-              </div>
-            </div>
-          </div>
-
-          <!-- qualific content 2  -->
-          <div class="qualification-content" data-content id="work">
-            <!-- qualifi 1 -->
-            <div class="qualification-data">
-              <div>
-                <h3 class="qualification-title">Full Stack Web Developer Intern</h3>
-                <span class="qualification-subtitle">Cement Corporation Of India</span>
-                <div class="qualification-date">
-                  <i class="fa-solid fa-calendar-days"></i>
-                  Jul 2025 - Aug 2025
-                </div>
-              </div>
-              <div>
-                <span class="qualification-round"></span>
-                <span class="qualification-line"></span>
-              </div>
-            </div>
-
-            <!-- qualifi 2 -->
-
-            <div class="qualification-data">
-              <div></div>
-
-              <div>
-                <span class="qualification-round"></span>
-                <span class="qualification-line"></span>
-              </div>
-
-              <div>
-                <h3 class="qualification-title">Data Science Trainee</h3>
-                <span class="qualification-subtitle">Veeyo Tech Pvt. Ltd</span>
-                <div class="qualification-date">
-                  <i class="fa-solid fa-calendar-days"></i>
-                  Jul 2024 - Aug 2024
-                </div>
-              </div>
-            </div>
-
-            <!-- qualifi 3 -->
-
-            <div class="qualification-data">
-              <div>
-                <h3 class="qualification-title">Microsoft Learn Student Ambassador</h3>
-                <span class="qualification-subtitle">Microsoft</span>
-                <div class="qualification-date">
-                  <i class="fa-solid fa-calendar-days"></i>
-                  2024 - Present
-                </div>
-              </div>
-              <div>
-                <span class="qualification-round"></span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="services section" id="services">
-      <h2 class="section-title">Projects</h2>
-      <span class="section-subtitle">What I've built</span>
-
-      <div class="services-container container grid">
-        <!-- service 1  -->
-        <div class="services-content">
-          <div>
-            <i class="fa-solid fa-robot services-icon"></i>
-
-            <h3 class="services-title">
-              NLP Chatbot <br />
-              System
-            </h3>
-          </div>
-          <span class="button button-flex button-small button-link services-button">
-            View more
-            <i class="fa-solid fa-arrow-right button-icon"></i>
-          </span>
-
-          <div class="services-box">
-            <div class="services-box-content">
-              <h4 class="services-box-title">
-                NLP Chatbot <br />
-                for College Inquiries
-              </h4>
-              <i class="fa-solid fa-xmark services-box-close"></i>
-
-              <ul class="services-box-services grid">
-                <li class="services-box-list">
-                  <i class="fa-regular fa-circle-check services-list-icon"></i>
-                  <p>Intelligent intent recognition using NLTK</p>
-                </li>
-                <li class="services-box-list">
-                  <i class="fa-regular fa-circle-check services-list-icon"></i>
-                  <p>Advanced entity extraction with TensorFlow</p>
-                </li>
-                <li class="services-box-list">
-                  <i class="fa-regular fa-circle-check services-list-icon"></i>
-                  <p>Automated response system for student queries</p>
-                </li>
-                <li class="services-box-list">
-                  <i class="fa-regular fa-circle-check services-list-icon"></i>
-                  <p>Python-based NLP pipeline</p>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <!-- service 2  -->
-        <div class="services-content">
-          <div>
-            <i class="fa-solid fa-leaf services-icon"></i>
-            <h3 class="services-title">
-              Crop AI <br />
-              Web App
-            </h3>
-          </div>
-          <span class="button button-flex button-small button-link services-button">
-            View more
-            <i class="fa-solid fa-arrow-right button-icon"></i>
-          </span>
-
-          <div class="services-box">
-            <div class="services-box-content">
-              <h4 class="services-box-title">
-                Crop Recommendation <br />
-                & Disease Prediction
-              </h4>
-              <i class="fa-solid fa-xmark services-box-close"></i>
-
-              <ul class="services-box-services grid">
-                <li class="services-box-list">
-                  <i class="fa-regular fa-circle-check services-list-icon"></i>
-                  <p>Random Forest crop recommendation system</p>
-                </li>
-                <li class="services-box-list">
-                  <i class="fa-regular fa-circle-check services-list-icon"></i>
-                  <p>MobileNet-based disease prediction model</p>
-                </li>
-                <li class="services-box-list">
-                  <i class="fa-regular fa-circle-check services-list-icon"></i>
-                  <p>Flask backend with responsive frontend</p>
-                </li>
-                <li class="services-box-list">
-                  <i class="fa-regular fa-circle-check services-list-icon"></i>
-                  <p>Seamless agricultural decision-making interface</p>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <!-- service 3  -->
-        <div class="services-content">
-          <div>
-            <i class="fa-solid fa-shield-halved services-icon"></i>
-            <h3 class="services-title">
-              Crime<br />
-              Detection AI
-            </h3>
-          </div>
-          <span class="button button-flex button-small button-link services-button">
-            View more
-            <i class="fa-solid fa-arrow-right button-icon"></i>
-          </span>
-
-          <div class="services-box">
-            <div class="services-box-content">
-              <h4 class="services-box-title">
-                Multi-Modal Crime <br />
-                Detection System
-              </h4>
-              <i class="fa-solid fa-xmark services-box-close"></i>
-
-              <ul class="services-box-services grid">
-                <li class="services-box-list">
-                  <i class="fa-regular fa-circle-check services-list-icon"></i>
-                  <p>PyTorch & Transformers-based AI pipeline</p>
-                </li>
-                <li class="services-box-list">
-                  <i class="fa-regular fa-circle-check services-list-icon"></i>
-                  <p>Image, audio, and video analysis capabilities</p>
-                </li>
-                <li class="services-box-list">
-                  <i class="fa-regular fa-circle-check services-list-icon"></i>
-                  <p>Real-time processing across 30+ crime categories</p>
-                </li>
-                <li class="services-box-list">
-                  <i class="fa-regular fa-circle-check services-list-icon"></i>
-                  <p>Async processing with batch analysis support</p>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- portfolio -->
-    <section class="portfolio section" id="portfolio">
-      <h2 class="section-title">Experience & Leadership</h2>
-      <span class="section-subtitle">My professional journey</span>
-
-      <div class="portfolio-container container swiper-container">
-        <div class="swiper-wrapper">
-          <!-- project1  -->
-          <div class="portfolio-content grid swiper-slide">
-            <img src="Assets/project1.png" alt="" class="portfolio-img" />
-
-            <div class="portfolio-data">
-              <h3 class="portfolio-title">Full Stack Web Developer Intern</h3>
-              <p class="portfolio-description">
-                Developed full-stack employee and asset management system using Flask, Python, SQL, and modern frontend
-                technologies at Cement Corporation Of India.
-              </p>
-              <a href="https://www.linkedin.com/in/kunal1625" target="_blank"
-                class="button button-flex button-small portfolio-button">View LinkedIn
-                <i class="fa-solid fa-arrow-right button-icon"></i></a>
-            </div>
-          </div>
-          <!-- project2  -->
-          <div class="portfolio-content grid swiper-slide">
-            <img src="Assets/project2.png" alt="" class="portfolio-img" />
-
-            <div class="portfolio-data">
-              <h3 class="portfolio-title">Microsoft Learn Student Ambassador</h3>
-              <p class="portfolio-description">
-                Leading technical initiatives, organizing workshops, and empowering students with cutting-edge Microsoft
-                technologies and cloud solutions.
-              </p>
-              <a href="https://github.com/kunal6156" target="_blank"
-                class="button button-flex button-small portfolio-button">View GitHub
-                <i class="fa-solid fa-arrow-right button-icon"></i></a>
-            </div>
-          </div>
-          <!-- project3  -->
-          <div class="portfolio-content grid swiper-slide">
-            <img src="Assets/project3.jpg" alt="" class="portfolio-img" />
-
-            <div class="portfolio-data">
-              <h3 class="portfolio-title">Research Publications</h3>
-              <p class="portfolio-description">
-                Published papers on Breast Cancer Detection (Springer LNNS) and Vision-Language Models for Crime
-                Detection (IEEE ACIS 2025).
-              </p>
-              <a href="https://doi.org/10.1007/978-981-96-7137-3_24" target="_blank"
-                class="button button-flex button-small portfolio-button">View Paper
-                <i class="fa-solid fa-arrow-right button-icon"></i></a>
-            </div>
-          </div>
-        </div>
-        <div class="swiper-angles">
-          <div class="swiper-button-next">
-            <i class="fa-solid fa-angle-right swiper-icon"></i>
-          </div>
-          <div class="swiper-button-prev">
-            <i class="fa-solid fa-angle-left swiper-icon"></i>
-          </div>
-        </div>
-        <div class="swiper-pagination"></div>
-      </div>
-    </section>
-    <section class="project-contact section">
-      <div class="project-bg">
-        <div class="project-container container grid">
-          <div class="project-data">
-            <h2 class="project-title">Have an exciting project in mind?</h2>
-            <p class="project-description">
-              Let's collaborate and bring your ideas to life with cutting-edge AI and full-stack solutions.
-            </p>
-            <a href="#contact" class="button button-flex button-white">Contact Me
-              <i class="fa-regular fa-comment-dots project-icon button-icon"></i>
-            </a>
-          </div>
-          <img src="Assets/Icons/contactme.png" alt="" class="project-img" />
-        </div>
-      </div>
-    </section>
-    <!-- testimonial -->
-    <section class="testimonial section">
-      <h2 class="section-title">Recognition</h2>
-      <span class="section-subtitle">Achievements & Leadership</span>
-
-      <div class="testimonial-container container swiper-container">
-        <div class="swiper-wrapper">
-          <!-- testimonial 1  -->
-          <div class="testimonial-content swiper-slide">
-            <div class="testimonial-data">
-              <div class="testimonial-header">
-                <img src="Assets/Icons/testimonial1.png" alt="" class="testimonial-img" />
-
-                <div>
-                  <h3 class="testimonial-name">Microsoft</h3>
-                  <span class="testimonial-client">Student Ambassador</span>
-                </div>
-              </div>
-
-              <div>
-                <i class="fa-solid fa-star testimonial-icon"></i>
-                <i class="fa-solid fa-star testimonial-icon"></i>
-                <i class="fa-solid fa-star testimonial-icon"></i>
-                <i class="fa-solid fa-star testimonial-icon"></i>
-                <i class="fa-solid fa-star testimonial-icon"></i>
-              </div>
-            </div>
-            <p class="testimonial-description">
-              Selected as Microsoft Learn Student Ambassador, leading technical workshops and empowering fellow students
-              with Microsoft technologies and cloud computing skills.
-            </p>
-          </div>
-          <!-- testimonia 2 -->
-          <div class="testimonial-content swiper-slide">
-            <div class="testimonial-data">
-              <div class="testimonial-header">
-                <img src="Assets/Icons/testimonial2.png" alt="" class="testimonial-img" />
-
-                <div>
-                  <h3 class="testimonial-name">BVPINC</h3>
-                  <span class="testimonial-client">PR Lead</span>
-                </div>
-              </div>
-
-              <div>
-                <i class="fa-solid fa-star testimonial-icon"></i>
-                <i class="fa-solid fa-star testimonial-icon"></i>
-                <i class="fa-solid fa-star testimonial-icon"></i>
-                <i class="fa-solid fa-star testimonial-icon"></i>
-                <i class="fa-solid fa-star testimonial-icon"></i>
-              </div>
-            </div>
-            <p class="testimonial-description">
-              Leading PR initiatives at BVPINC, managing communications, organizing technical events, and building
-              strong connections within the tech community.
-            </p>
-          </div>
-          <!-- testimonial  3-->
-          <div class="testimonial-content swiper-slide">
-            <div class="testimonial-data">
-              <div class="testimonial-header">
-                <img src="Assets/Icons/testimonial3.png" alt="" class="testimonial-img" />
-
-                <div>
-                  <h3 class="testimonial-name">CodeChef</h3>
-                  <span class="testimonial-client">Tech Lead</span>
-                </div>
-              </div>
-
-              <div>
-                <i class="fa-solid fa-star testimonial-icon"></i>
-                <i class="fa-solid fa-star testimonial-icon"></i>
-                <i class="fa-solid fa-star testimonial-icon"></i>
-                <i class="fa-solid fa-star testimonial-icon"></i>
-                <i class="fa-solid fa-star testimonial-icon"></i>
-              </div>
-            </div>
-            <p class="testimonial-description">
-              Serving as Tech Lead at CodeChef Chapter, organizing competitive programming contests and mentoring
-              students in algorithms and problem-solving.
-            </p>
-          </div>
-        </div>
-
-        <div class="swiper-pagination swiper-pagination-testimonial"></div>
-      </div>
-    </section>
-
-    <!-- contact me  -->
-    <section class="contact section" id="contact">
-      <h2 class="section-title">Contact me</h2>
-      <span class="section-subtitle">Get in touch</span>
-
-      <div class="contact-container container grid">
-        <div>
-          <div class="contact-info">
-            <i class="fa-regular fa-envelope contact-icon"></i>
-            <div>
-              <h3 class="contact-title">Email</h3>
-              <a href="mailto:kunalmr2003@gmail.com" target="_blank" class="contact-subtitle">kunalmr2003@gmail.com</a>
-            </div>
-          </div>
-          <div class="contact-info">
-            <i class="fa-brands fa-linkedin-in contact-icon"></i>
-            <div>
-              <h3 class="contact-title">LinkedIn</h3>
-              <a class="contact-subtitle" href="https://www.linkedin.com/in/kunal1625"
-                target="_blank">linkedin.com/in/kunal1625</a>
-            </div>
-          </div>
-          <div class="contact-info">
-            <i class="fa-brands fa-github contact-icon"></i>
-            <div>
-              <h3 class="contact-title">GitHub</h3>
-              <a class="contact-subtitle" href="https://github.com/kunal6156" target="_blank">github.com/kunal6156</a>
-            </div>
-          </div>
-          <div class="contact-info">
-            <i class="fa-solid fa-phone contact-icon"></i>
-            <div>
-              <h3 class="contact-title">Phone</h3>
-              <a class="contact-subtitle" href="tel:+919318483735">+91 9318483735</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- footer  -->
-    <footer class="footer">
-      <div class="footer-bg">
-        <div class="footer-container container grid">
-          <div>
-            <h1 class="footer-title">Kunal</h1>
-            <span class="footer-subtitle">Data Scientist & AI/ML Engineer</span>
-          </div>
-          <ul class="footer-links">
-            <li>
-              <a href="#services" class="footer-link">Projects</a>
-            </li>
-            <li>
-              <a href="#portfolio" class="footer-link">Experience</a>
-            </li>
-            <li>
-              <a href="#contact" class="footer-link">Contact</a>
-            </li>
-          </ul>
-
-          <div class="footer-socials">
-            <a href="https://www.linkedin.com/in/kunal1625" target="_blank" class="footer-social">
-              <i class="fa-brands fa-linkedin-in"></i>
-            </a>
-            <a href="https://github.com/kunal6156" target="_blank" class="footer-social">
-              <i class="fa-brands fa-github"></i>
-            </a>
-            <a href="mailto:kunalmr2003@gmail.com" target="_blank" class="footer-social">
-              <i class="fa-regular fa-envelope"></i>
-            </a>
-          </div>
-        </div>
-        <p class="footer-copy">© 2025 Kunal - All Rights Reserved</p>
-      </div>
-    </footer>
-  </main>
-
-  <a href="#home" class="scrollup" id="scroll-up">
-    <i class="fa-solid fa-arrow-up scroll-up-icon"></i>
-  </a>
-  <script src="Libraries/swiper-bundle.min.js"></script>
-  <script src="https://kit.fontawesome.com/9b634c15bd.js" crossorigin="anonymous"></script>
-  <script src="script.js"></script>
+<script>
+const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('#theme').onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark'};
+addEventListener('scroll',()=>$('#bar').style.width=scrollY/(document.documentElement.scrollHeight-innerHeight)*100+'%',{passive:true});
+$('#copy').onclick=async e=>{try{await navigator.clipboard.writeText('kunalmr2003@gmail.com');e.target.textContent='Email copied'}catch{e.target.textContent='Press and hold the address to copy'}};
+const cards=[...document.querySelectorAll('#pg details')];
+function show(k){let n=0;cards.forEach(c=>{const ok=k==='All'||(k==='Featured'?c.dataset.f==='1':c.dataset.t.split('|').includes(k));c.hidden=!ok;n+=ok});document.querySelectorAll('#pf button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===k));$('#pc').textContent='Showing '+n+' of '+cards.length+' projects'}
+const count_={};cards.forEach(c=>c.dataset.t.split('|').filter(Boolean).forEach(t=>count_[t]=(count_[t]||0)+1));
+const list=Object.entries(count_).sort((a,b)=>b[1]-a[1]),max=list[0][1];
+['Featured','All',...list.map(l=>l[0])].forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>show(k);$('#pf').append(b)});show('Featured');
+$('#note').textContent='Levels out of 5, estimated from how many of my GitHub projects use each skill. Select one to see them.';
+const bio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.style.width=e.target.dataset.w}));
+list.forEach(([k,n])=>{const b=document.createElement('button');b.className='bar';const r=n>=10?5:n>=6?4:n>=3?3:n;b.innerHTML=k+' <small>'+(r?r+'/5, ':'')+n+(n>1?' projects':' project')+'</small><u><i></i></u>';const i=b.querySelector('i');i.dataset.w=(r?r*20:n/max*100)+'%';b.onclick=()=>{show(k);$('#projects').scrollIntoView()};$('#bars').append(b);bio.observe(i)});
+const cc=[...document.querySelectorAll('.cert')];
+['All',...new Set(cc.map(c=>c.dataset.o))].forEach((k,n)=>{const b=document.createElement('button');b.textContent=k;b.setAttribute('aria-pressed',!n);b.onclick=()=>{cc.forEach(c=>c.hidden=k!=='All'&&c.dataset.o!==k);document.querySelectorAll('#cf button').forEach(x=>x.setAttribute('aria-pressed',x===b))};$('#cf').append(b)});
+const count=(el,to,dp,ms=1200)=>{if(calm){el.textContent=to.toFixed(dp);return}let t0;requestAnimationFrame(function f(t){t0??=t;const p=Math.min((t-t0)/ms,1);el.textContent=(to*p).toFixed(dp);p<1&&requestAnimationFrame(f)})};
+count($('#conf'),.99,2);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const n=e.target.dataset.n;count(e.target,+n,n.includes('.')?2:0);io.unobserve(e.target)}}));
+document.querySelectorAll('[data-n]').forEach(b=>io.observe(b));
+const roles=['I build multimodal AI systems','I train models that see and hear','I ship full-stack ML apps'];
+if(!calm){let r=0,c=roles[0].length,d=-1;(function type(){c+=d;$('#role').textContent=roles[r].slice(0,c);let w=d>0?60:30;if(c===roles[r].length){d=-1;w=1800}else if(!c){d=1;r=(r+1)%roles.length}setTimeout(type,w)})()}
+const cv=$('#net'),x=cv.getContext('2d');let W,H,P=[],m={x:-999,y:-999};
+const size=()=>{W=cv.width=cv.clientWidth;H=cv.height=cv.clientHeight;P=Array.from({length:Math.min(70,W/12|0)},()=>({x:Math.random()*W,y:Math.random()*H,a:Math.random()-.5,b:Math.random()-.5}))};
+addEventListener('resize',size);size();
+cv.parentElement.onpointermove=e=>{const r=cv.getBoundingClientRect();m={x:e.clientX-r.left,y:e.clientY-r.top}};
+(function draw(){x.clearRect(0,0,W,H);const c=getComputedStyle(document.documentElement).getPropertyValue('--hi');x.fillStyle=x.strokeStyle=c;
+P.forEach((p,i)=>{if(!calm){p.x=(p.x+p.a*.6+W)%W;p.y=(p.y+p.b*.6+H)%H}x.globalAlpha=.6;x.fillRect(p.x,p.y,3,3);for(const q of[...P.slice(i+1),m]){const d=Math.hypot(p.x-q.x,p.y-q.y);if(d<110){x.globalAlpha=(1-d/110)*.5;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}});
+requestAnimationFrame(draw)})();
+</script>
 </body>
-
 </html>
